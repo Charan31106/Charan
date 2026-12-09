@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { SectionHeader } from "./ui/section-header";
 import { cn } from "@/lib/utils";
@@ -96,56 +96,61 @@ const modules: PipelineModule[] = [
 export function EngineeringLab() {
   const [selectedProbe, setSelectedProbe] = useState<number>(0);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
+  const simTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const activeModule = modules[selectedProbe];
 
+  useEffect(() => {
+    return () => {
+      if (simTimerRef.current) clearInterval(simTimerRef.current);
+    };
+  }, []);
+
   const triggerSimulation = () => {
+    if (simTimerRef.current) clearInterval(simTimerRef.current);
     setIsSimulating(true);
+    setSelectedProbe(0);
     let current = 0;
-    const interval = setInterval(() => {
+    simTimerRef.current = setInterval(() => {
       current += 1;
       if (current < modules.length) {
         setSelectedProbe(current);
       } else {
-        clearInterval(interval);
+        if (simTimerRef.current) clearInterval(simTimerRef.current);
         setIsSimulating(false);
       }
-    }, 700);
+    }, 650);
   };
 
   return (
-    <section id="lab" className="py-24 relative overflow-hidden bg-transparent border-t border-cyan-500/20">
-      {/* Background blueprint circuit grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <SectionHeader
-            number="02"
-            title="Engineering Lab"
-            subtitle="The 5-stage cyber-physical pipeline for building integrated real-world systems."
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={triggerSimulation}
-              disabled={isSimulating}
-              className={cn(
-                "px-3.5 py-1.5 rounded-sm border text-[10px] font-mono tracking-widest transition-all duration-300 flex items-center gap-2",
-                isSimulating
-                  ? "border-cyan-400 bg-cyan-500/20 text-white shadow-[0_0_15px_rgba(34,211,238,0.4)]"
-                  : "border-cyan-500/30 bg-navy-900/80 text-cyan-300 hover:border-cyan-400 hover:bg-cyan-500/10"
-              )}
-            >
-              <span className={cn("w-2 h-2 rounded-full bg-cyan-400", isSimulating && "animate-ping")} />
-              {isSimulating ? "TRACING SIGNAL PULSE..." : "RUN PIPELINE SIMULATION ▶"}
-            </button>
-            <div className="text-[10px] font-mono tracking-widest text-gray-400 bg-navy-950/80 px-3 py-1.5 rounded border border-cyan-500/20">
-              ARCHITECTURE: CONTINUOUS FLOW
+    <section id="lab" className="py-20 md:py-24 relative overflow-hidden bg-transparent border-t border-cyan-500/20">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 relative z-10">
+        <SectionHeader
+          number="02"
+          title="Engineering Lab"
+          subtitle="The 5-stage cyber-physical pipeline for building integrated real-world systems."
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={triggerSimulation}
+                disabled={isSimulating}
+                className={cn(
+                  "px-3.5 py-2 rounded-sm border text-[10px] font-mono tracking-widest transition-all duration-300 flex items-center gap-2 cursor-pointer",
+                  isSimulating
+                    ? "border-cyan-400 bg-cyan-500/20 text-white shadow-[0_0_15px_rgba(34,211,238,0.35)]"
+                    : "border-cyan-500/35 bg-navy-900/80 text-cyan-300 hover:border-cyan-400 hover:bg-cyan-500/10"
+                )}
+              >
+                <span className={cn("w-2 h-2 rounded-full bg-cyan-400", isSimulating && "animate-ping")} />
+                {isSimulating ? "TRACING SIGNAL PULSE..." : "RUN PIPELINE SIMULATION ▶"}
+              </button>
+              <div className="text-[10px] font-mono tracking-widest text-gray-400 bg-navy-950/80 px-3 py-2 rounded-sm border border-cyan-500/20">
+                ARCHITECTURE: CONTINUOUS FLOW
+              </div>
             </div>
-          </div>
-        </div>
+          }
+        />
 
         {/* 5-STAGE CONTINUOUS SYSTEMS ARCHITECTURE PIPELINE */}
         <div className="relative mb-10 p-6 md:p-8 rounded-sm border border-cyan-500/30 bg-navy-950/80 backdrop-blur-md">
@@ -172,9 +177,9 @@ export function EngineeringLab() {
                   <button
                     onClick={() => setSelectedProbe(index)}
                     className={cn(
-                      "group relative p-4 rounded-sm border text-left transition-all duration-300 h-full flex flex-col justify-between overflow-hidden",
+                      "group relative p-4 rounded-sm border text-left transition-all duration-300 h-full flex flex-col justify-between overflow-hidden cursor-pointer",
                       isSelected
-                        ? "bg-navy-800/95 border-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.25)] ring-1 ring-cyan-400/50"
+                        ? "bg-navy-800/95 border-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.2)] ring-1 ring-cyan-400/40"
                         : "bg-navy-900/60 border-cyan-500/20 hover:border-cyan-400/50 hover:bg-navy-900/90"
                     )}
                   >
@@ -226,11 +231,11 @@ export function EngineeringLab() {
                       {mod.signalType}
                     </div>
 
-                    {/* Active Probe Bottom Edge */}
+                    {/* Active Probe Soft Glow Accent */}
                     {isSelected && (
                       <motion.div
                         layoutId="active-probe-edge"
-                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"
+                        className="absolute inset-0 rounded-sm pointer-events-none border border-cyan-300/60"
                       />
                     )}
                   </button>

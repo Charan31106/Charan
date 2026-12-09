@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { openResumeModal } from "./resume-modal";
@@ -19,6 +19,12 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -85,11 +91,16 @@ export function Navigation() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "py-3 bg-navy-950/80 backdrop-blur-xl border-b border-cyan-500/20 shadow-[0_4px_30px_rgba(6,14,34,0.7)]"
+          ? "py-3 bg-navy-950/85 backdrop-blur-xl border-b border-cyan-500/20 shadow-[0_4px_30px_rgba(6,14,34,0.75)]"
           : "py-5 bg-transparent"
       }`}
     >
-      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-24 flex justify-between items-center">
+      {/* Smooth Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX, transformOrigin: "0%" }}
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 pointer-events-none opacity-80"
+      />
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 flex justify-between items-center">
         {/* Brand & Live Status */}
         <div className="flex items-center gap-4 lg:gap-6">
           <a 
@@ -120,12 +131,19 @@ export function Navigation() {
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    "text-xs font-mono tracking-wider transition-all duration-200 px-3.5 py-1.5 rounded-full relative flex items-center gap-2",
+                    "text-xs font-mono tracking-wider transition-colors duration-200 px-3.5 py-1.5 rounded-full relative flex items-center gap-2 z-10",
                     isActive
-                      ? "text-cyan-300 bg-cyan-500/15 border border-cyan-400/40 shadow-[0_0_12px_rgba(34,211,238,0.25)] font-medium"
-                      : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
+                      ? "text-cyan-200 font-medium"
+                      : "text-gray-400 hover:text-white"
                   )}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-cyan-500/18 border border-cyan-400/45 shadow-[0_0_14px_rgba(34,211,238,0.22)]"
+                    />
+                  )}
                   {isActive && (
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee] animate-pulse" />
                   )}

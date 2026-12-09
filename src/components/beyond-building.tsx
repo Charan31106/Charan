@@ -47,59 +47,77 @@ export function BeyondBuilding() {
   });
 
   return (
-    <section id="beyond" className="py-24 relative bg-transparent">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <SectionHeader 
-            number="04" 
-            title="Beyond Building" 
-            subtitle="The work behind the systems."
-          />
-          <p className="text-gray-400 font-light max-w-sm text-sm leading-relaxed lg:text-right hidden md:block">
-            A record of the experiments, engineering events, prototypes and documentation that shaped the systems I build.
-          </p>
-        </div>
+    <section id="beyond" className="py-20 md:py-24 relative bg-transparent border-t border-cyan-500/20">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 relative z-10">
+        <SectionHeader 
+          number="04" 
+          title="Beyond Building" 
+          subtitle="The work behind the systems."
+          rightSlot={
+            <p className="text-gray-400 font-light max-w-sm text-xs md:text-sm leading-relaxed lg:text-right hidden md:block">
+              A record of the experiments, engineering events, prototypes and documentation that shaped the systems I build.
+            </p>
+          }
+        />
 
-        {/* Filters */}
-        <div className="flex flex-wrap gap-2 md:gap-4 mb-12">
-          {filters.map(filter => (
-            <button
-              key={filter.id}
-              onClick={() => setActiveFilter(filter.id)}
-              className={cn(
-                "px-4 py-2 text-[10px] md:text-xs font-mono tracking-widest rounded-sm transition-all duration-300 border",
-                activeFilter === filter.id 
-                  ? "border-cyan-400 bg-cyan-500/15 text-white shadow-[0_0_12px_rgba(34,211,238,0.2)]" 
-                  : "border-cyan-500/20 bg-navy-900/60 text-gray-400 hover:text-gray-200 hover:border-cyan-400/50"
-              )}
-            >
-              {filter.label}
-            </button>
-          ))}
+        {/* Filters with Smooth Sliding Pill */}
+        <div className="flex flex-wrap gap-2.5 md:gap-3 mb-10">
+          {filters.map(filter => {
+            const isActive = activeFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                onClick={() => setActiveFilter(filter.id)}
+                className={cn(
+                  "relative px-4 py-2 text-[10px] md:text-xs font-mono tracking-widest rounded-sm transition-colors duration-200 border cursor-pointer z-10",
+                  isActive
+                    ? "border-cyan-400/70 text-white" 
+                    : "border-cyan-500/20 bg-navy-900/50 text-gray-400 hover:text-gray-200 hover:border-cyan-400/45"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="evidence-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-sm bg-cyan-500/18 shadow-[0_0_12px_rgba(34,211,238,0.2)]"
+                  />
+                )}
+                {filter.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Archive Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredData.map((item, index) => {
-              // Create asymmetric layout on desktop based on featured status or index
-              const isLarge = item.featured || (index % 5 === 0 && activeFilter === 'all');
+              let spanClass = "col-span-1";
+              if (filteredData.length === 1) {
+                spanClass = "md:col-span-2 lg:col-span-3";
+              } else if (filteredData.length === 2) {
+                spanClass = "col-span-1 lg:col-span-1";
+              } else {
+                const isLarge = item.featured || (index % 5 === 0 && activeFilter === 'all');
+                spanClass = isLarge ? "md:col-span-2 lg:col-span-2" : "col-span-1";
+              }
               
               return (
                 <motion.div
                   layout={!prefersReducedMotion}
                   initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
                   key={item.id}
-                  className={cn("w-full h-full flex", isLarge ? "md:col-span-2 lg:col-span-2" : "col-span-1")}
+                  className={cn("w-full h-full flex", spanClass)}
                 >
                   <TiltCard
                     onClick={() => setSelectedItem(item)}
-                    maxTilt={7}
-                    glareOpacity={0.16}
-                    className="group relative flex flex-col p-6 border border-cyan-500/20 bg-navy-900/70 hover:border-cyan-400/60 transition-colors duration-300 cursor-pointer overflow-hidden rounded-sm backdrop-blur-md w-full"
+                    maxTilt={6}
+                    glareOpacity={0.14}
+                    className="group relative flex flex-col p-6 border border-cyan-500/20 bg-navy-900/75 hover:border-cyan-400/60 transition-colors duration-300 cursor-pointer overflow-hidden rounded-sm backdrop-blur-md w-full"
                   >
                     <div className="flex justify-between items-start mb-10 relative z-10">
                       <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 uppercase">
@@ -180,18 +198,12 @@ export function BeyondBuilding() {
         </div>
 
         {/* Transition to Currently Building */}
-        <div className="mt-24 flex items-center justify-center gap-4 text-[10px] font-mono tracking-widest text-gray-400 uppercase">
-          <span>ARCHIVE</span>
-          <div className="w-12 md:w-32 h-px bg-cyan-500/30 relative overflow-hidden">
-             {!prefersReducedMotion && (
-               <motion.div 
-                 className="absolute top-0 left-0 w-8 h-full bg-cyan-400/60"
-                 animate={{ x: ["-100%", "400%"] }}
-                 transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-               />
-             )}
+        <div className="mt-16 flex justify-center">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-cyan-500/20 bg-navy-950/70 text-[10px] font-mono tracking-widest text-gray-400 uppercase">
+            <span>ARCHIVE</span>
+            <span className="text-cyan-400">──→</span>
+            <span className="text-cyan-300">ACTIVE DEVELOPMENT</span>
           </div>
-          <span className="text-cyan-300">ACTIVE DEVELOPMENT</span>
         </div>
       </div>
 

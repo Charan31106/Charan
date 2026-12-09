@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { cn } from "@/lib/utils";
+import { TiltCard } from "./ui/tilt-card";
 
 const contactTopics = [
   { label: "Internship", subject: "Internship Opportunity - Charan C Portfolio" },
@@ -55,8 +56,8 @@ export function Contact() {
   const mailtoHref = `mailto:${socials.email}?subject=${encodeURIComponent(contactTopics[selectedTopic].subject)}`;
 
   return (
-    <section id="contact" className="py-20 relative border-t border-cyan-500/20 bg-transparent">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-24">
+    <section id="contact" className="py-20 md:py-24 relative border-t border-cyan-500/20 bg-transparent">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
         <SectionHeader 
           number="06" 
           title="Get In Touch" 
@@ -101,7 +102,13 @@ export function Contact() {
         {/* Main Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Direct Email Card */}
-          <div className="lg:col-span-7 bg-navy-950/90 border border-cyan-500/25 p-7 md:p-8 rounded-md backdrop-blur-md flex flex-col justify-between">
+          <div className="lg:col-span-7 flex">
+            <TiltCard
+              maxTilt={3}
+              glareOpacity={0.09}
+              hoverScale={1.005}
+              className="w-full bg-navy-950/90 border border-cyan-500/25 hover:border-cyan-400/50 p-7 md:p-8 rounded-md backdrop-blur-md flex flex-col justify-between transition-colors duration-300"
+            >
             <div>
               <div className="flex items-center justify-between border-b border-cyan-500/15 pb-4 mb-6">
                 <div className="flex items-center gap-2 text-cyan-400">
@@ -194,6 +201,7 @@ export function Contact() {
               <span className="text-cyan-400/80">Accountability: Verified student & club lead</span>
               <span>Fastest reach: Email & LinkedIn</span>
             </div>
+            </TiltCard>
           </div>
 
           {/* Right Column: GitHub & LinkedIn Profiles */}
@@ -203,35 +211,41 @@ export function Contact() {
               href={socials.github}
               target="_blank"
               rel="noreferrer"
-              className="group p-6 bg-navy-950/90 border border-cyan-500/20 hover:border-cyan-400/50 rounded-md backdrop-blur-md transition-all duration-300 flex flex-col justify-between flex-1"
+              className="block flex-1"
             >
-              <div>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-md bg-navy-900 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:text-white group-hover:border-cyan-300 transition-colors">
-                      <FaGithub size={20} />
+              <TiltCard
+                maxTilt={5}
+                glareOpacity={0.14}
+                className="group p-6 bg-navy-950/90 border border-cyan-500/20 hover:border-cyan-400/50 rounded-md backdrop-blur-md transition-colors duration-300 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-md bg-navy-900 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:text-white group-hover:border-cyan-300 transition-colors">
+                        <FaGithub size={20} />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 block uppercase">
+                          GitHub
+                        </span>
+                        <h4 className="text-lg font-mono text-white group-hover:text-cyan-300 transition-colors">
+                          @Charan31106
+                        </h4>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 block uppercase">
-                        GitHub
-                      </span>
-                      <h4 className="text-lg font-mono text-white group-hover:text-cyan-300 transition-colors">
-                        @Charan31106
-                      </h4>
-                    </div>
+                    <ExternalLink size={16} className="text-gray-500 group-hover:text-cyan-400 transition-colors" />
                   </div>
-                  <ExternalLink size={16} className="text-gray-500 group-hover:text-cyan-400 transition-colors" />
+
+                  <p className="text-gray-300 text-xs font-light leading-relaxed mb-4">
+                    Open-source repositories for IoT firmware, space mechanics (DebrisEye), agricultural tools, and embedded robotics.
+                  </p>
                 </div>
 
-                <p className="text-gray-300 text-xs font-light leading-relaxed mb-4">
-                  Open-source repositories for IoT firmware, space mechanics (DebrisEye), agricultural tools, and embedded robotics.
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between text-xs font-mono text-gray-400 border-t border-cyan-500/15 pt-3">
-                <span className="text-cyan-400/80">Public Repositories</span>
-                <span className="group-hover:translate-x-1 transition-transform text-cyan-400 font-medium">View Code →</span>
-              </div>
+                <div className="flex items-center justify-between text-xs font-mono text-gray-400 border-t border-cyan-500/15 pt-3">
+                  <span className="text-cyan-400/80">Public Repositories</span>
+                  <span className="group-hover:translate-x-1 transition-transform text-cyan-400 font-medium">View Code →</span>
+                </div>
+              </TiltCard>
             </a>
 
             {/* LinkedIn Card */}
@@ -239,35 +253,41 @@ export function Contact() {
               href={socials.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="group p-6 bg-navy-950/90 border border-cyan-500/20 hover:border-cyan-400/50 rounded-md backdrop-blur-md transition-all duration-300 flex flex-col justify-between flex-1"
+              className="block flex-1"
             >
-              <div>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-md bg-navy-900 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:text-white group-hover:border-cyan-300 transition-colors">
-                      <FaLinkedin size={20} />
+              <TiltCard
+                maxTilt={5}
+                glareOpacity={0.14}
+                className="group p-6 bg-navy-950/90 border border-cyan-500/20 hover:border-cyan-400/50 rounded-md backdrop-blur-md transition-colors duration-300 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-md bg-navy-900 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:text-white group-hover:border-cyan-300 transition-colors">
+                        <FaLinkedin size={20} />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 block uppercase">
+                          LinkedIn
+                        </span>
+                        <h4 className="text-lg font-mono text-white group-hover:text-cyan-300 transition-colors">
+                          Charan C
+                        </h4>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 block uppercase">
-                        LinkedIn
-                      </span>
-                      <h4 className="text-lg font-mono text-white group-hover:text-cyan-300 transition-colors">
-                        Charan C
-                      </h4>
-                    </div>
+                    <ExternalLink size={16} className="text-gray-500 group-hover:text-cyan-400 transition-colors" />
                   </div>
-                  <ExternalLink size={16} className="text-gray-500 group-hover:text-cyan-400 transition-colors" />
+
+                  <p className="text-gray-300 text-xs font-light leading-relaxed mb-4">
+                    Connect for hackathon milestones, IVC leadership updates, and professional engineering collaborations.
+                  </p>
                 </div>
 
-                <p className="text-gray-300 text-xs font-light leading-relaxed mb-4">
-                  Connect for hackathon milestones, IVC leadership updates, and professional engineering collaborations.
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between text-xs font-mono text-gray-400 border-t border-cyan-500/15 pt-3">
-                <span className="text-cyan-400/80">Professional Network</span>
-                <span className="group-hover:translate-x-1 transition-transform text-cyan-400 font-medium">Connect →</span>
-              </div>
+                <div className="flex items-center justify-between text-xs font-mono text-gray-400 border-t border-cyan-500/15 pt-3">
+                  <span className="text-cyan-400/80">Professional Network</span>
+                  <span className="group-hover:translate-x-1 transition-transform text-cyan-400 font-medium">Connect →</span>
+                </div>
+              </TiltCard>
             </a>
           </div>
         </div>

@@ -2,8 +2,8 @@ import { socials } from "@/data/socials";
 
 export function Footer() {
   return (
-    <footer className="py-8 border-t border-cyan-500/20 bg-navy-950/80 backdrop-blur-md">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-24 flex flex-col md:flex-row justify-between items-center gap-4">
+    <footer className="py-8 border-t border-cyan-500/20 bg-navy-950/80 backdrop-blur-md relative z-10">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 flex flex-col md:flex-row justify-between items-center gap-4">
         <div className="text-center md:text-left">
           <p className="text-white font-medium tracking-widest text-sm mb-1">CHARAN C</p>
           <p className="text-xs text-cyan-400/70 font-mono">

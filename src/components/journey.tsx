@@ -118,36 +118,22 @@ export function Journey() {
   const activeStage = stages.find((s) => s.id === activeStageId) || stages[4];
 
   return (
-    <section id="journey" className="py-24 relative bg-transparent overflow-hidden">
-      {/* Background ambient grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <SectionHeader
-            number="03"
-            title="Engineering Journey"
-            subtitle="Building the system, one layer at a time."
-          />
-          <div className="hidden md:flex items-center gap-3 text-[10px] font-mono tracking-widest text-cyan-300 bg-navy-900/80 px-3.5 py-1.5 rounded border border-cyan-500/30 backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span>ARCHITECTURE EVOLUTION // 01 ──→ 05</span>
-          </div>
-        </div>
+    <section id="journey" className="py-20 md:py-24 relative bg-transparent overflow-hidden border-t border-cyan-500/20">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 relative z-10">
+        <SectionHeader
+          number="03"
+          title="Engineering Journey"
+          subtitle="Building the system, one layer at a time."
+          rightSlot={
+            <div className="hidden sm:inline-flex items-center gap-3 text-[10px] font-mono tracking-widest text-cyan-300 bg-navy-900/80 px-3.5 py-2 rounded-sm border border-cyan-500/30 backdrop-blur-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <span>ARCHITECTURE EVOLUTION // 01 ──→ 05</span>
+            </div>
+          }
+        />
 
         {/* TOP INTERACTIVE BUS / PROGRESSION TRACK */}
         <div className="relative mb-8 p-4 md:p-6 bg-navy-950/80 border border-cyan-500/25 rounded-sm backdrop-blur-md">
-          {/* Connecting Bus Line */}
-          <div className="hidden lg:block absolute top-[38px] left-[6%] right-[6%] h-[2px] bg-cyan-500/20 z-0 overflow-hidden">
-            {!prefersReducedMotion && (
-              <motion.div
-                className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
-                animate={{ x: ["-100%", "900%"] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
-            )}
-          </div>
-
           {/* Stepper Buttons */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 relative z-10">
             {stages.map((stage) => {
@@ -159,9 +145,9 @@ export function Journey() {
                   key={stage.id}
                   onClick={() => setActiveStageId(stage.id)}
                   className={cn(
-                    "group relative flex flex-col items-start p-3.5 text-left rounded-sm border transition-all duration-300",
+                    "group relative flex flex-col items-start p-3.5 text-left rounded-sm border transition-all duration-300 cursor-pointer",
                     isActive
-                      ? "bg-navy-800/90 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.2)]"
+                      ? "bg-navy-800/90 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.18)]"
                       : "bg-navy-900/50 border-cyan-500/20 hover:border-cyan-400/50 hover:bg-navy-800/60"
                   )}
                 >
@@ -198,11 +184,11 @@ export function Journey() {
                     {stage.domain}
                   </span>
 
-                  {/* Active bottom glow bar */}
+                  {/* Active soft highlight ring */}
                   {isActive && (
                     <motion.div
                       layoutId="active-journey-indicator"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
+                      className="absolute inset-0 rounded-sm border border-cyan-300/60 pointer-events-none"
                     />
                   )}
                 </button>
@@ -303,11 +289,11 @@ export function Journey() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Section Transition */}
-        <div className="mt-20 flex flex-col items-center">
-          <div className="w-px h-12 bg-gradient-to-b from-cyan-500/50 to-transparent" />
-          <div className="text-[10px] font-mono tracking-widest text-cyan-400/70 uppercase mt-3">
-            SYSTEM PROGRESSION ──→ DOCUMENTATION ARCHIVE
+        {/* Section Transition Pill */}
+        <div className="mt-14 flex justify-center">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-cyan-500/20 bg-navy-950/70 text-[10px] font-mono tracking-widest text-cyan-400/80 uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80" />
+            <span>SYSTEM PROGRESSION ──→ DOCUMENTATION ARCHIVE</span>
           </div>
         </div>
       </div>
@@ -343,7 +329,7 @@ function LogicVisualizer() {
         <text x="250" y="94" fill="#67e8f9" fontSize="9" textAnchor="middle">AND</text>
 
         {/* Output Indicator */}
-        <circle cx="280" cy="90" r="4" fill="#22d3ee" className="animate-ping" />
+        <circle cx="280" cy="90" r="4" fill="#22d3ee" className="animate-ping origin-center [transform-box:fill-box]" />
         <circle cx="280" cy="90" r="3" fill="#22d3ee" />
 
         {/* Status Annotation */}
@@ -409,7 +395,7 @@ function PipelineVisualizer() {
 
         {/* Bus Stream 1 */}
         <path d="M 90 90 L 130 90" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 3" />
-        <circle cx="110" cy="90" r="3" fill="#22d3ee" className="animate-ping" />
+        <circle cx="110" cy="90" r="3" fill="#22d3ee" className="animate-ping origin-center [transform-box:fill-box]" />
 
         {/* Node 2: FastAPI Engine */}
         <rect x="130" y="55" width="80" height="70" rx="3" fill="#0d1f3d" stroke="#60a5fa" strokeWidth="1.5" />
@@ -464,7 +450,7 @@ function NeuralVisualizer() {
         {/* Output Inference Node */}
         <circle cx="270" cy="90" r="16" fill="#312e81" stroke="#c084fc" strokeWidth="2" />
         <text x="270" y="93" fill="#ffffff" fontSize="8" fontWeight="bold" textAnchor="middle">DECISION</text>
-        <circle cx="270" cy="90" r="19" stroke="#c084fc" strokeWidth="1" strokeDasharray="3 3" className="animate-spin" />
+        <circle cx="270" cy="90" r="19" stroke="#c084fc" strokeWidth="1" strokeDasharray="3 3" className="animate-spin origin-center [transform-box:fill-box]" />
 
         <text x="160" y="170" fill="#64748b" fontSize="8" textAnchor="middle">
           SPATIAL TWIN & COMPUTER VISION INFERENCE

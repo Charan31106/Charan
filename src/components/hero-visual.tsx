@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { TiltCard } from "./ui/tilt-card";
 
 type SubsystemId = "sense" | "connect" | "compute" | "visualize" | "decide";
 
@@ -85,8 +86,13 @@ export function HeroSystemVisualization() {
 
   return (
     <div className="relative w-full flex flex-col items-center">
-      {/* Outer Chassis / Workstation Frame */}
-      <div className="relative w-full rounded-sm border border-navy-700/80 bg-[#020510]/90 backdrop-blur-md shadow-[0_0_40px_rgba(2,6,23,0.9),inset_0_0_20px_rgba(6,182,212,0.03)] overflow-hidden">
+      {/* Outer Chassis / 3D Interactive Workstation Frame */}
+      <TiltCard
+        maxTilt={3.5}
+        glareOpacity={0.07}
+        hoverScale={1.004}
+        className="relative w-full rounded-sm border border-navy-700/80 bg-[#020510]/90 backdrop-blur-md shadow-[0_0_40px_rgba(2,6,23,0.9),inset_0_0_20px_rgba(6,182,212,0.03)] overflow-hidden"
+      >
         {/* Top Instrumentation Header Bar */}
         <div className="flex items-center justify-between px-3 md:px-4 py-2 border-b border-navy-800/80 bg-navy-950/60 font-mono text-[9px] md:text-[10px] text-gray-400 select-none">
           <div className="flex items-center gap-2 md:gap-3">
@@ -108,8 +114,8 @@ export function HeroSystemVisualization() {
           </div>
         </div>
 
-        {/* Primary ECE Engineering Canvas */}
-        <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[16/11] min-h-[440px] md:min-h-[500px] lg:min-h-[540px] p-1 md:p-2 flex items-center justify-center">
+        {/* Primary ECE Engineering Canvas (Matched cleanly to 940x640 aspect ratio) */}
+        <div className="relative w-full aspect-[940/640] p-1.5 md:p-2.5 flex items-center justify-center">
           {/* Subtle Ambient Radial Lighting Behind Hardware */}
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_48%,rgba(6,182,212,0.07)_0%,rgba(59,130,246,0.04)_40%,transparent_75%)]" />
 
@@ -859,7 +865,7 @@ export function HeroSystemVisualization() {
             </div>
           </div>
         </div>
-      </div>
+      </TiltCard>
     </div>
   );
 }

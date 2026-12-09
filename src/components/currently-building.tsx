@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { SectionHeader } from "./ui/section-header";
+import { TiltCard } from "./ui/tilt-card";
 import { cn } from "@/lib/utils";
 
 interface Subsystem {
@@ -66,7 +67,6 @@ const subsystems: Subsystem[] = [
 
 export function CurrentlyBuilding() {
   const [activeFilter, setActiveFilter] = useState<string>("ALL");
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const filterTabs = [
@@ -82,145 +82,150 @@ export function CurrentlyBuilding() {
     : subsystems.filter(s => s.id === activeFilter);
 
   return (
-    <section id="currently-building" className="py-24 relative bg-transparent border-t border-cyan-500/20 overflow-hidden">
-      {/* Background cyber grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <SectionHeader
-            number="05"
-            title="Currently Building"
-            subtitle="Active engineering telemetry & systems in motion."
-          />
-          <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono tracking-widest text-cyan-300 bg-navy-900/80 px-4 py-2 rounded border border-cyan-500/30 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span>SYS.STATUS: ACTIVE RUNTIME</span>
-            <span className="text-gray-500 hidden sm:inline">|</span>
-            <span className="text-gray-300 hidden sm:inline">DISCIPLINE: ECE</span>
-          </div>
-        </div>
+    <section id="currently-building" className="py-20 md:py-24 relative bg-transparent border-t border-cyan-500/20 overflow-hidden">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 relative z-10">
+        <SectionHeader
+          number="05"
+          title="Currently Building"
+          subtitle="Active engineering telemetry & systems in motion."
+          rightSlot={
+            <div className="inline-flex flex-wrap items-center gap-2 text-[10px] font-mono tracking-widest text-cyan-300 bg-navy-900/80 px-4 py-2 rounded-sm border border-cyan-500/30 backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span>SYS.STATUS: ACTIVE RUNTIME</span>
+              <span className="text-gray-500 hidden sm:inline">|</span>
+              <span className="text-gray-300 hidden sm:inline">DISCIPLINE: ECE</span>
+            </div>
+          }
+        />
 
         {/* Central Architecture Banner */}
-        <div className="mb-8 p-4 md:p-6 rounded-sm border border-cyan-500/30 bg-navy-950/70 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mb-8 p-4 md:p-6 rounded-sm border border-cyan-500/30 bg-navy-950/75 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded border border-cyan-400/40 bg-cyan-500/10 flex items-center justify-center text-cyan-300 font-mono text-xs">
+            <div className="w-8 h-8 rounded-sm border border-cyan-400/40 bg-cyan-500/10 flex items-center justify-center text-cyan-300 font-mono text-xs shrink-0">
               ⚡
             </div>
             <div>
               <div className="text-sm font-mono text-white tracking-wider font-semibold">
                 ECE <span className="text-cyan-400">×</span> SOFTWARE <span className="text-cyan-400">×</span> AI <span className="text-cyan-400">×</span> ROBOTICS
               </div>
-              <div className="text-[11px] font-mono text-cyan-400/70">
+              <div className="text-[11px] font-mono text-cyan-400/75">
                 Active workbench // Building toward multidisciplinary autonomous systems.
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-[9px] font-mono tracking-widest text-cyan-300">
-            <span className="px-2.5 py-1 rounded bg-navy-900 border border-cyan-500/25 flex items-center gap-1.5">
+            <span className="px-2.5 py-1 rounded-sm bg-navy-900 border border-cyan-500/25 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
               BENCH CHANNELS: 4 ACTIVE
             </span>
-            <span className="px-2.5 py-1 rounded bg-navy-900 border border-cyan-500/25 text-gray-300">
+            <span className="px-2.5 py-1 rounded-sm bg-navy-900 border border-cyan-500/25 text-gray-300">
               UPDATE: 400Hz
             </span>
           </div>
         </div>
 
-        {/* Subsystem Filter Pills */}
+        {/* Subsystem Filter Pills with Sliding Highlight */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {filterTabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id)}
-              className={cn(
-                "px-3.5 py-1.5 text-[10px] font-mono tracking-widest rounded-sm border transition-all duration-300",
-                activeFilter === tab.id
-                  ? "border-cyan-400 bg-cyan-500/20 text-white shadow-[0_0_12px_rgba(34,211,238,0.25)]"
-                  : "border-cyan-500/20 bg-navy-900/60 text-gray-400 hover:text-gray-200 hover:border-cyan-400/40"
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* 4 HIGH-TECH SUBSYSTEM INSTRUMENT CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          {displayedSubsystems.map((sys) => {
-            const isHovered = hoveredCard === sys.id;
-
+          {filterTabs.map((tab) => {
+            const isActive = activeFilter === tab.id;
             return (
-              <motion.div
-                key={sys.id}
-                onMouseEnter={() => setHoveredCard(sys.id)}
-                onMouseLeave={() => setHoveredCard(null)}
+              <button
+                key={tab.id}
+                onClick={() => setActiveFilter(tab.id)}
                 className={cn(
-                  "group relative p-6 md:p-8 rounded-sm border transition-all duration-300 bg-navy-900/75 backdrop-blur-md overflow-hidden flex flex-col justify-between",
-                  isHovered
-                    ? "border-cyan-400/80 bg-navy-800/90 shadow-[0_0_30px_rgba(34,211,238,0.15)]"
-                    : "border-cyan-500/20 hover:border-cyan-400/50"
+                  "relative px-3.5 py-1.5 text-[10px] font-mono tracking-widest rounded-sm border transition-colors duration-200 cursor-pointer z-10",
+                  isActive
+                    ? "border-cyan-400/70 text-white"
+                    : "border-cyan-500/20 bg-navy-900/50 text-gray-400 hover:text-gray-200 hover:border-cyan-400/40"
                 )}
               >
-                {/* Header Row */}
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[10px] font-mono tracking-widest px-2 py-0.5 rounded border border-cyan-500/30 bg-navy-950/80 text-cyan-300 font-semibold">
-                        {sys.number}
-                      </span>
-                      <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 uppercase">
-                        {sys.domain}
+                {isActive && (
+                  <motion.span
+                    layoutId="bench-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-sm bg-cyan-500/20 shadow-[0_0_12px_rgba(34,211,238,0.22)]"
+                  />
+                )}
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 4 HIGH-TECH SUBSYSTEM INSTRUMENT CARDS WITH 3D TILT */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <AnimatePresence mode="popLayout">
+            {displayedSubsystems.map((sys, index) => (
+              <motion.div
+                layout={!prefersReducedMotion}
+                key={sys.id}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: index * 0.05 }}
+                className="flex"
+              >
+                <TiltCard
+                  maxTilt={5}
+                  glareOpacity={0.12}
+                  className="group relative p-6 md:p-8 rounded-sm border border-cyan-500/20 hover:border-cyan-400/60 transition-colors duration-300 bg-navy-900/75 backdrop-blur-md overflow-hidden flex flex-col justify-between w-full"
+                >
+                  {/* Header Row */}
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-[10px] font-mono tracking-widest px-2 py-0.5 rounded-sm border border-cyan-500/30 bg-navy-950/80 text-cyan-300 font-semibold">
+                          {sys.number}
+                        </span>
+                        <span className="text-[10px] font-mono tracking-widest text-cyan-400/75 uppercase">
+                          {sys.domain}
+                        </span>
+                      </div>
+
+                      <span className={cn("text-[9px] font-mono tracking-widest px-2.5 py-0.5 rounded-sm border font-medium", sys.statusColor)}>
+                        {sys.status}
                       </span>
                     </div>
 
-                    <span className={cn("text-[9px] font-mono tracking-widest px-2.5 py-0.5 rounded border font-medium", sys.statusColor)}>
-                      {sys.status}
-                    </span>
+                    <h3 className="text-xl font-medium text-white group-hover:text-cyan-300 transition-colors mb-2">
+                      {sys.name}
+                    </h3>
+
+                    <p className="text-xs text-gray-300 font-light leading-relaxed mb-6">
+                      {sys.focus}
+                    </p>
                   </div>
 
-                  <h3 className="text-xl font-medium text-white group-hover:text-cyan-300 transition-colors mb-2">
-                    {sys.name}
-                  </h3>
+                  {/* Subsystem Live Vector Screen */}
+                  <div className="my-2 w-full h-32 bg-[#02050c] rounded-sm border border-cyan-500/25 relative overflow-hidden flex items-center justify-center p-2 shadow-inner group-hover:border-cyan-400/50 transition-colors">
+                    {sys.id === "hardware" && <HardwareOscilloscopeScreen />}
+                    {sys.id === "robotics" && <RoboticsKinematicsScreen />}
+                    {sys.id === "ai" && <AiVisionScreen />}
+                    {sys.id === "software" && <SoftwarePipelineScreen />}
 
-                  <p className="text-xs text-gray-300 font-light leading-relaxed mb-6">
-                    {sys.focus}
-                  </p>
-                </div>
-
-                {/* Subsystem Live Vector Screen */}
-                <div className="my-2 w-full h-32 bg-[#02050c] rounded border border-cyan-500/25 relative overflow-hidden flex items-center justify-center p-2 shadow-inner group-hover:border-cyan-400/50 transition-colors">
-                  <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.03)_1px,transparent_1px)] bg-[size:16px_16px]" />
-
-                  {sys.id === "hardware" && <HardwareOscilloscopeScreen />}
-                  {sys.id === "robotics" && <RoboticsKinematicsScreen />}
-                  {sys.id === "ai" && <AiVisionScreen />}
-                  {sys.id === "software" && <SoftwarePipelineScreen />}
-
-                  {/* Top-right metric overlay */}
-                  <div className="absolute top-2 right-2 text-[8px] font-mono tracking-wider text-cyan-400/80 bg-navy-950/90 px-1.5 py-0.5 rounded border border-cyan-500/20">
-                    {sys.metric}
+                    {/* Top-right metric overlay */}
+                    <div className="absolute top-2 right-2 text-[8px] font-mono tracking-wider text-cyan-400/85 bg-navy-950/90 px-1.5 py-0.5 rounded-sm border border-cyan-500/20">
+                      {sys.metric}
+                    </div>
                   </div>
-                </div>
 
-                {/* Technical Tools Chips */}
-                <div className="mt-6 flex flex-wrap gap-1.5 pt-4 border-t border-cyan-500/15">
-                  {sys.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="text-[9px] font-mono px-2 py-0.5 rounded border border-cyan-500/20 bg-navy-950/80 text-gray-300 group-hover:border-cyan-500/40 group-hover:text-cyan-200 transition-colors"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Active Top Edge Accent */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_8px_#22d3ee]" />
+                  {/* Technical Tools Chips */}
+                  <div className="mt-6 flex flex-wrap gap-1.5 pt-4 border-t border-cyan-500/15">
+                    {sys.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="text-[9px] font-mono px-2 py-0.5 rounded-sm border border-cyan-500/20 bg-navy-950/80 text-gray-300 group-hover:border-cyan-500/40 group-hover:text-cyan-200 transition-colors"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </TiltCard>
               </motion.div>
-            );
-          })}
+            ))}
+          </AnimatePresence>
         </div>
 
         {/* BOTTOM ENGINEERING HUD TERMINAL */}
@@ -252,18 +257,12 @@ export function CurrentlyBuilding() {
         </div>
 
         {/* Transition to Contact */}
-        <div className="mt-20 flex items-center justify-center gap-4 text-[10px] font-mono tracking-widest text-gray-400 uppercase">
-          <span>ACTIVE DEVELOPMENT</span>
-          <div className="w-16 md:w-32 h-px bg-cyan-500/30 relative overflow-hidden">
-            {!prefersReducedMotion && (
-              <motion.div
-                className="absolute top-0 left-0 w-8 h-full bg-cyan-400/60"
-                animate={{ x: ["-100%", "400%"] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              />
-            )}
+        <div className="mt-14 flex justify-center">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-cyan-500/20 bg-navy-950/70 text-[10px] font-mono tracking-widest text-gray-400 uppercase">
+            <span>ACTIVE DEVELOPMENT</span>
+            <span className="text-cyan-400">──→</span>
+            <span className="text-cyan-300">GET IN TOUCH</span>
           </div>
-          <span className="text-cyan-300">SYSTEM NEXT</span>
         </div>
       </div>
     </section>
@@ -297,7 +296,7 @@ function HardwareOscilloscopeScreen() {
         strokeOpacity="0.7"
       />
 
-      <circle cx="160" cy="20" r="3" fill="#22d3ee" className="animate-ping" />
+      <circle cx="160" cy="20" r="3" fill="#22d3ee" className="animate-ping origin-center [transform-box:fill-box]" />
       <text x="12" y="74" fill="#64748b" fontSize="7" fontFamily="monospace">
         CH1: 3.3V PWM (SPI BUS ACTIVE)
       </text>
@@ -323,7 +322,7 @@ function RoboticsKinematicsScreen() {
       {/* Robot Center Vector */}
       <circle cx="140" cy="40" r="5" fill="#064e3b" stroke="#34d399" strokeWidth="1.5" />
       <line x1="140" y1="40" x2="165" y2="25" stroke="#34d399" strokeWidth="2" strokeDasharray="3 1" />
-      <circle cx="165" cy="25" r="2.5" fill="#34d399" className="animate-ping" />
+      <circle cx="165" cy="25" r="2.5" fill="#34d399" className="animate-ping origin-center [transform-box:fill-box]" />
 
       {/* Sensor Cones */}
       <path d="M 140 40 L 175 15 L 185 35 Z" fill="#10b981" fillOpacity="0.1" />
@@ -355,7 +354,7 @@ function AiVisionScreen() {
 
       {/* Inference Target */}
       <circle cx="215" cy="40" r="7" fill="#4c1d95" stroke="#c084fc" strokeWidth="1.5" />
-      <circle cx="215" cy="40" r="10" stroke="#c084fc" strokeWidth="0.8" strokeDasharray="2 2" className="animate-spin" />
+      <circle cx="215" cy="40" r="10" stroke="#c084fc" strokeWidth="0.8" strokeDasharray="2 2" className="animate-spin origin-center [transform-box:fill-box]" />
 
       <text x="12" y="74" fill="#64748b" fontSize="7" fontFamily="monospace">
         TENSOR INFERENCE // LATENCY: 18ms // CONF: 0.98
@@ -387,7 +386,7 @@ function SoftwarePipelineScreen() {
       <rect x="205" y="28" width="50" height="24" rx="2" fill="#0f172a" stroke="#60a5fa" strokeWidth="1" />
       <text x="230" y="43" fill="#93c5fd" fontSize="7" fontFamily="monospace" textAnchor="middle">REACT</text>
 
-      <circle cx="185" cy="40" r="3" fill="#38bdf8" className="animate-ping" />
+      <circle cx="185" cy="40" r="3" fill="#38bdf8" className="animate-ping origin-center [transform-box:fill-box]" />
 
       <text x="12" y="74" fill="#64748b" fontSize="7" fontFamily="monospace">
         REAL-TIME STREAM // 200 OK // LATENCY: 16ms
