@@ -153,9 +153,15 @@ export function EngineeringLab() {
         />
 
         {/* 5-STAGE CONTINUOUS SYSTEMS ARCHITECTURE PIPELINE */}
-        <div className="relative mb-10 p-6 md:p-8 rounded-sm border border-cyan-500/30 bg-navy-950/80 backdrop-blur-md">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="relative mb-8 p-6 md:p-8 rounded-xl border border-white/10 bg-[#060d20]/75 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)]"
+        >
           {/* Header Line */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-4 mb-8 text-[10px] font-mono tracking-widest">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 mb-8 text-[10px] font-mono tracking-widest">
             <div className="flex items-center gap-2 text-cyan-300">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
               <span>END-TO-END SIGNAL ROUTING DIAGRAM</span>
@@ -177,10 +183,10 @@ export function EngineeringLab() {
                   <button
                     onClick={() => setSelectedProbe(index)}
                     className={cn(
-                      "group relative p-4 rounded-sm border text-left transition-all duration-300 h-full flex flex-col justify-between overflow-hidden cursor-pointer",
+                      "group relative p-4 rounded-lg border text-left transition-all duration-300 h-full flex flex-col justify-between overflow-hidden cursor-pointer",
                       isSelected
-                        ? "bg-navy-800/95 border-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.2)] ring-1 ring-cyan-400/40"
-                        : "bg-navy-900/60 border-cyan-500/20 hover:border-cyan-400/50 hover:bg-navy-900/90"
+                        ? "bg-white/[0.06] border-cyan-400/70 shadow-[0_0_28px_rgba(34,211,238,0.18)]"
+                        : "bg-white/[0.02] border-white/10 hover:border-cyan-400/40 hover:bg-white/[0.04]"
                     )}
                   >
                     <div>
@@ -235,7 +241,7 @@ export function EngineeringLab() {
                     {isSelected && (
                       <motion.div
                         layoutId="active-probe-edge"
-                        className="absolute inset-0 rounded-sm pointer-events-none border border-cyan-300/60"
+                        className="absolute inset-0 rounded-lg pointer-events-none border border-cyan-300/60"
                       />
                     )}
                   </button>
@@ -252,17 +258,17 @@ export function EngineeringLab() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* DEDICATED PROBE TELEMETRY & SIGNAL TRACER INSPECTOR */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeModule.step}
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -15 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 15, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -15, filter: "blur(4px)" }}
             transition={{ duration: 0.3 }}
-            className="rounded-sm border border-cyan-500/40 bg-navy-900/90 p-6 md:p-8 backdrop-blur-md shadow-[0_8px_30px_rgba(6,14,34,0.7)] relative overflow-hidden"
+            className="rounded-xl border border-white/12 bg-[#060d20]/85 p-6 md:p-8 backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] relative overflow-hidden"
           >
             {/* Top Probe Header */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-4 mb-6 text-[10px] font-mono tracking-widest">

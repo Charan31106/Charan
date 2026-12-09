@@ -81,7 +81,7 @@ PROFILE SUMMARY
 2nd-Year Electronics & Communication Engineering student at VVCE Mysuru with hands-on focus on embedded firmware, IoT sensor networks, intelligent software systems, and robotics. Core Member at Innovators & Visionaries Club (IVC) with 4 verified hackathon honors. Seeking engineering internships and technical collaborations.
 
 EDUCATION
-Bachelor of Engineering in Electronics & Communication Engineering (2024 – 2028)
+Bachelor of Engineering in Electronics & Communication Engineering (2025 – 2029)
 Vidyavardhaka College of Engineering (VVCE), Mysuru, Karnataka
 Coursework: Embedded Systems, Digital Electronics, Microcontrollers, Signals & Systems, Computer Networks, IoT
 
@@ -240,7 +240,7 @@ FLAGSHIP SYSTEMS
                       Vidyavardhaka College of Engineering (VVCE), Mysuru
                     </p>
                     <p className="text-[11px] font-mono text-cyan-300/80 mt-1">
-                      2024 – 2028 • Currently in 2nd Year
+                      2025 – 2029 • Currently in 2nd Year
                     </p>
                     <p className="text-[11px] text-gray-400 mt-2 font-light">
                       Coursework: Embedded Systems, Digital Electronics, Microcontrollers, Signals & Systems, Computer Networks, IoT Architectures.

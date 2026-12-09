@@ -110,7 +110,7 @@ export function TiltCard({
         ref={cardRef}
         onClick={onClick}
         style={style}
-        className={cn("relative rounded-sm overflow-hidden", className)}
+        className={cn("relative rounded-xl overflow-hidden", className)}
       >
         {children}
       </div>
@@ -134,10 +134,10 @@ export function TiltCard({
         ...style,
       }}
       className={cn(
-        "group relative rounded-sm overflow-hidden transition-shadow duration-300",
+        "group relative rounded-xl overflow-hidden transition-shadow duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
         isHovered
-          ? "shadow-[0_22px_48px_rgba(2,8,24,0.85),0_0_28px_rgba(34,211,238,0.14)]"
-          : "shadow-[0_8px_24px_rgba(2,8,24,0.45)]",
+          ? "shadow-[0_26px_54px_rgba(2,8,24,0.88),0_0_32px_rgba(34,211,238,0.16),inset_0_1px_0_rgba(255,255,255,0.12)]"
+          : "shadow-[0_10px_28px_rgba(2,8,24,0.5),inset_0_1px_0_rgba(255,255,255,0.06)]",
         className
       )}
     >

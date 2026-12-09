@@ -99,7 +99,7 @@ export function CurrentlyBuilding() {
         />
 
         {/* Central Architecture Banner */}
-        <div className="mb-8 p-4 md:p-6 rounded-sm border border-cyan-500/30 bg-navy-950/75 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mb-8 p-4 md:p-6 rounded-xl border border-white/10 bg-[#060d20]/75 backdrop-blur-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-sm border border-cyan-400/40 bg-cyan-500/10 flex items-center justify-center text-cyan-300 font-mono text-xs shrink-0">
               ⚡
@@ -170,7 +170,7 @@ export function CurrentlyBuilding() {
                 <TiltCard
                   maxTilt={5}
                   glareOpacity={0.12}
-                  className="group relative p-6 md:p-8 rounded-sm border border-cyan-500/20 hover:border-cyan-400/60 transition-colors duration-300 bg-navy-900/75 backdrop-blur-md overflow-hidden flex flex-col justify-between w-full"
+                  className="group relative p-6 md:p-8 rounded-xl border border-white/10 hover:border-cyan-400/55 transition-colors duration-300 bg-[#060d20]/75 backdrop-blur-2xl overflow-hidden flex flex-col justify-between w-full"
                 >
                   {/* Header Row */}
                   <div>
@@ -199,7 +199,7 @@ export function CurrentlyBuilding() {
                   </div>
 
                   {/* Subsystem Live Vector Screen */}
-                  <div className="my-2 w-full h-32 bg-[#02050c] rounded-sm border border-cyan-500/25 relative overflow-hidden flex items-center justify-center p-2 shadow-inner group-hover:border-cyan-400/50 transition-colors">
+                  <div className="my-2 w-full h-32 bg-[#02050c] rounded-lg border border-white/10 relative overflow-hidden flex items-center justify-center p-2 shadow-inner group-hover:border-cyan-400/45 transition-colors">
                     {sys.id === "hardware" && <HardwareOscilloscopeScreen />}
                     {sys.id === "robotics" && <RoboticsKinematicsScreen />}
                     {sys.id === "ai" && <AiVisionScreen />}
@@ -229,7 +229,7 @@ export function CurrentlyBuilding() {
         </div>
 
         {/* BOTTOM ENGINEERING HUD TERMINAL */}
-        <div className="p-6 rounded-sm border border-cyan-500/30 bg-navy-950/90 backdrop-blur-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="p-6 rounded-xl border border-white/10 bg-[#060d20]/85 backdrop-blur-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-cyan-400 uppercase mb-1">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
@@ -288,12 +288,20 @@ function HardwareOscilloscopeScreen() {
         strokeWidth="1.5"
       />
 
-      {/* Analog Signal Filter Curve */}
-      <path
+      {/* Analog Signal Filter Curve (Animated) */}
+      <motion.path
         d="M 10 65 Q 40 15 70 65 T 130 65 T 190 65 T 250 65"
         stroke="#38bdf8"
-        strokeWidth="1"
-        strokeOpacity="0.7"
+        strokeWidth="1.2"
+        strokeOpacity="0.8"
+        animate={{
+          d: [
+            "M 10 65 Q 40 15 70 65 T 130 65 T 190 65 T 250 65",
+            "M 10 40 Q 40 70 70 40 T 130 40 T 190 40 T 250 40",
+            "M 10 65 Q 40 15 70 65 T 130 65 T 190 65 T 250 65",
+          ],
+        }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <circle cx="160" cy="20" r="3" fill="#22d3ee" className="animate-ping origin-center [transform-box:fill-box]" />

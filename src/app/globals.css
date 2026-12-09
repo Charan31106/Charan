@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #060e22;
-  --foreground: #f1f5f9;
+  --background: #030714;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -11,12 +11,12 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   
-  --color-navy-950: #060e22;
-  --color-navy-900: #0a1738;
-  --color-navy-850: #0e204c;
-  --color-navy-800: #12285e;
-  --color-navy-700: #193880;
-  --color-navy-600: #234ca4;
+  --color-navy-950: #04091a;
+  --color-navy-900: #08122e;
+  --color-navy-850: #0c1a42;
+  --color-navy-800: #112356;
+  --color-navy-700: #183276;
+  --color-navy-600: #21459b;
   --color-navy-500: #2d64d8;
   
   --color-electric-blue: #38bdf8;
@@ -26,10 +26,11 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 section {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 body {
@@ -37,12 +38,57 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
-  background-color: #060e22;
+  background-color: #030714;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030714;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.4);
 }
 
 ::selection {
-  background-color: var(--color-electric-blue);
-  color: #060e22;
+  background-color: var(--color-cyan-accent);
+  color: #030714;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper.marquee-paused .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 @media print {

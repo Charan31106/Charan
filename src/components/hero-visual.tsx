@@ -86,15 +86,18 @@ export function HeroSystemVisualization() {
 
   return (
     <div className="relative w-full flex flex-col items-center">
+      {/* Dramatic Ambient Backlight Glow Behind Hardware Stage */}
+      <div className="absolute -inset-4 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.16)_0%,rgba(59,130,246,0.08)_45%,transparent_72%)] blur-2xl pointer-events-none" />
+
       {/* Outer Chassis / 3D Interactive Workstation Frame */}
       <TiltCard
-        maxTilt={3.5}
-        glareOpacity={0.07}
-        hoverScale={1.004}
-        className="relative w-full rounded-sm border border-navy-700/80 bg-[#020510]/90 backdrop-blur-md shadow-[0_0_40px_rgba(2,6,23,0.9),inset_0_0_20px_rgba(6,182,212,0.03)] overflow-hidden"
+        maxTilt={5}
+        glareOpacity={0.11}
+        hoverScale={1.008}
+        className="relative w-full rounded-xl border border-white/12 bg-[#040918]/85 backdrop-blur-2xl shadow-[0_30px_80px_rgba(2,6,23,0.95),inset_0_1px_0_rgba(255,255,255,0.08)] overflow-hidden"
       >
         {/* Top Instrumentation Header Bar */}
-        <div className="flex items-center justify-between px-3 md:px-4 py-2 border-b border-navy-800/80 bg-navy-950/60 font-mono text-[9px] md:text-[10px] text-gray-400 select-none">
+        <div className="flex items-center justify-between px-4 md:px-5 py-2.5 border-b border-white/10 bg-white/[0.02] font-mono text-[9px] md:text-[10px] text-gray-400 select-none">
           <div className="flex items-center gap-2 md:gap-3">
             <span className="flex items-center gap-1.5 text-cyan-accent font-semibold tracking-wider">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-accent animate-pulse motion-reduce:animate-none" />
@@ -444,10 +447,32 @@ export function HeroSystemVisualization() {
               <g className="text-cyan-accent">
                 <circle cx="105" cy="130" r="12" fill="#0c1f48" stroke="#38bdf8" strokeWidth="1.5" />
                 <circle cx="105" cy="130" r="4" fill="#38bdf8" />
-                {/* Radiation Arcs */}
-                <path d="M 125,120 A 24 24 0 0 1 125,140" stroke="#06b6d4" strokeWidth="1.2" fill="none" opacity="0.8" />
-                <path d="M 135,114 A 36 36 0 0 1 135,146" stroke="#06b6d4" strokeWidth="1" fill="none" opacity="0.5" />
-                <path d="M 145,108 A 48 48 0 0 1 145,152" stroke="#06b6d4" strokeWidth="0.8" fill="none" opacity="0.3" strokeDasharray="3 3" />
+                {/* Animated Radiation Arcs */}
+                <motion.path
+                  d="M 125,120 A 24 24 0 0 1 125,140"
+                  stroke="#06b6d4"
+                  strokeWidth="1.3"
+                  fill="none"
+                  animate={prefersReducedMotion ? { opacity: 0.8 } : { opacity: [0.25, 1, 0.25] }}
+                  transition={{ duration: 1.8, repeat: Infinity, delay: 0 }}
+                />
+                <motion.path
+                  d="M 135,114 A 36 36 0 0 1 135,146"
+                  stroke="#06b6d4"
+                  strokeWidth="1.1"
+                  fill="none"
+                  animate={prefersReducedMotion ? { opacity: 0.5 } : { opacity: [0.15, 0.85, 0.15] }}
+                  transition={{ duration: 1.8, repeat: Infinity, delay: 0.3 }}
+                />
+                <motion.path
+                  d="M 145,108 A 48 48 0 0 1 145,152"
+                  stroke="#06b6d4"
+                  strokeWidth="0.9"
+                  fill="none"
+                  strokeDasharray="3 3"
+                  animate={prefersReducedMotion ? { opacity: 0.3 } : { opacity: [0.1, 0.65, 0.1] }}
+                  transition={{ duration: 1.8, repeat: Infinity, delay: 0.6 }}
+                />
               </g>
 
               {/* Instrumentation Amp / Filter Footprints */}
@@ -511,11 +536,24 @@ export function HeroSystemVisualization() {
                 <line x1="725" y1="130" x2="715" y2="130" stroke="#f59e0b" strokeWidth="1.2" />
               </g>
 
-              {/* Electromagnetic Radiating Waves */}
-              <g stroke="#38bdf8" strokeWidth="1" fill="none">
-                <path d="M 788,110 A 18 18 0 0 1 788,130" opacity="0.9" />
-                <path d="M 798,104 A 30 30 0 0 1 798,136" opacity="0.6" />
-                <path d="M 808,98 A 42 42 0 0 1 808,142" opacity="0.3" strokeDasharray="3 3" />
+              {/* Animated Electromagnetic Radiating Waves */}
+              <g stroke="#38bdf8" strokeWidth="1.1" fill="none">
+                <motion.path
+                  d="M 788,110 A 18 18 0 0 1 788,130"
+                  animate={prefersReducedMotion ? { opacity: 0.9 } : { opacity: [0.3, 1, 0.3] }}
+                  transition={{ duration: 1.6, repeat: Infinity, delay: 0 }}
+                />
+                <motion.path
+                  d="M 798,104 A 30 30 0 0 1 798,136"
+                  animate={prefersReducedMotion ? { opacity: 0.6 } : { opacity: [0.15, 0.85, 0.15] }}
+                  transition={{ duration: 1.6, repeat: Infinity, delay: 0.25 }}
+                />
+                <motion.path
+                  d="M 808,98 A 42 42 0 0 1 808,142"
+                  strokeDasharray="3 3"
+                  animate={prefersReducedMotion ? { opacity: 0.3 } : { opacity: [0.1, 0.6, 0.1] }}
+                  transition={{ duration: 1.6, repeat: Infinity, delay: 0.5 }}
+                />
               </g>
 
               {/* Transceiver IC Footprint */}
@@ -737,10 +775,34 @@ export function HeroSystemVisualization() {
                 )}
               </g>
 
-              {/* Miniature Spectrum Analyzer FFT Bars */}
-              <g fill="#38bdf8" opacity="0.6">
-                {[6, 14, 22, 16, 28, 12, 8].map((h, i) => (
-                  <rect key={`fft-${i}`} x={845 + i * 3} y={415 - h} width="2" height={h} rx="0.5" />
+              {/* Live Animated Spectrum Analyzer FFT Bars */}
+              <g fill="#38bdf8" opacity="0.78">
+                {[8, 18, 26, 16, 30, 14, 10].map((h, i) => (
+                  <motion.rect
+                    key={`fft-${i}`}
+                    x={845 + i * 3}
+                    width="2"
+                    rx="0.5"
+                    initial={{ y: 415 - h, height: h }}
+                    animate={
+                      prefersReducedMotion
+                        ? { y: 415 - h, height: h }
+                        : {
+                            height: [h, Math.max(5, (h * 1.45) % 34), Math.max(4, h * 0.55), h],
+                            y: [
+                              415 - h,
+                              415 - Math.max(5, (h * 1.45) % 34),
+                              415 - Math.max(4, h * 0.55),
+                              415 - h,
+                            ],
+                          }
+                    }
+                    transition={{
+                      duration: 1.2 + i * 0.15,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
                 ))}
               </g>
 

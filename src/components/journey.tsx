@@ -31,7 +31,7 @@ const stages: JourneyStage[] = [
     status: "COMPLETED",
     color: "#38bdf8",
     milestones: [
-      { label: "VVCE — B.E. Electronics & Communication", badge: "2028" },
+      { label: "VVCE — B.E. Electronics & Communication", badge: "2029" },
       { label: "BGS PU College — Pre-University", badge: "96.0%" },
       { label: "Rainbow Public School", badge: "86.4%" }
     ],
@@ -133,7 +133,13 @@ export function Journey() {
         />
 
         {/* TOP INTERACTIVE BUS / PROGRESSION TRACK */}
-        <div className="relative mb-8 p-4 md:p-6 bg-navy-950/80 border border-cyan-500/25 rounded-sm backdrop-blur-md">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="relative mb-8 p-4 md:p-6 bg-[#060d20]/75 border border-white/10 rounded-xl backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)]"
+        >
           {/* Stepper Buttons */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 relative z-10">
             {stages.map((stage) => {
@@ -145,10 +151,10 @@ export function Journey() {
                   key={stage.id}
                   onClick={() => setActiveStageId(stage.id)}
                   className={cn(
-                    "group relative flex flex-col items-start p-3.5 text-left rounded-sm border transition-all duration-300 cursor-pointer",
+                    "group relative flex flex-col items-start p-3.5 text-left rounded-lg border transition-all duration-300 cursor-pointer",
                     isActive
-                      ? "bg-navy-800/90 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.18)]"
-                      : "bg-navy-900/50 border-cyan-500/20 hover:border-cyan-400/50 hover:bg-navy-800/60"
+                      ? "bg-white/[0.06] border-cyan-400/70 shadow-[0_0_24px_rgba(34,211,238,0.18)]"
+                      : "bg-white/[0.02] border-white/10 hover:border-cyan-400/45 hover:bg-white/[0.04]"
                   )}
                 >
                   <div className="flex items-center justify-between w-full mb-2">
@@ -188,24 +194,24 @@ export function Journey() {
                   {isActive && (
                     <motion.div
                       layoutId="active-journey-indicator"
-                      className="absolute inset-0 rounded-sm border border-cyan-300/60 pointer-events-none"
+                      className="absolute inset-0 rounded-lg border border-cyan-300/60 pointer-events-none"
                     />
                   )}
                 </button>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* STAGE DEEP-DIVE INSPECTION CONSOLE */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeStage.id}
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -15 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 15, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -15, filter: "blur(4px)" }}
             transition={{ duration: 0.35 }}
-            className="border border-cyan-500/35 bg-navy-900/80 rounded-sm p-6 md:p-10 shadow-[0_8px_32px_rgba(6,14,34,0.7)] backdrop-blur-md relative overflow-hidden"
+            className="border border-white/12 bg-[#060d20]/85 rounded-xl p-6 md:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl relative overflow-hidden"
           >
             {/* Top Console Status Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-4 mb-8 text-[10px] font-mono tracking-widest">
@@ -365,13 +371,21 @@ function OscilloscopeVisualizer() {
           fill="none"
         />
 
-        {/* Waveform 2: Analog Sensor Sine Wave */}
-        <path
+        {/* Waveform 2: Animated Analog Sensor Sine Wave */}
+        <motion.path
           d="M 10 95 Q 35 65 60 95 T 110 95 T 160 95 T 210 95 T 260 95 T 310 95"
           stroke="#38bdf8"
-          strokeWidth="1.5"
-          strokeOpacity="0.8"
+          strokeWidth="1.6"
+          strokeOpacity="0.85"
           fill="none"
+          animate={{
+            d: [
+              "M 10 95 Q 35 65 60 95 T 110 95 T 160 95 T 210 95 T 260 95 T 310 95",
+              "M 10 80 Q 35 110 60 80 T 110 80 T 160 80 T 210 80 T 260 80 T 310 80",
+              "M 10 95 Q 35 65 60 95 T 110 95 T 160 95 T 210 95 T 260 95 T 310 95",
+            ],
+          }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
       </svg>
 

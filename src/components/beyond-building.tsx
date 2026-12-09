@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { SectionHeader } from "./ui/section-header";
 import { evidenceData, EvidenceCategory, EvidenceItem } from "@/data/evidence";
 import { cn } from "@/lib/utils";
-import { X } from "lucide-react";
+import { X, Award, ExternalLink } from "lucide-react";
 import { TiltCard } from "./ui/tilt-card";
 
 const filters: { id: EvidenceCategory | 'all', label: string }[] = [
@@ -38,16 +38,23 @@ export function BeyondBuilding() {
     };
   }, [selectedItem]);
 
-  const filteredData = evidenceData.filter(item => {
+  const certificateItems = evidenceData.filter(
+    (item) => item.category === 'certificate' || Boolean(item.certificateAsset)
+  );
+
+  const nonCertificateItems = evidenceData.filter((item) => {
+    if (item.category === 'certificate' || Boolean(item.certificateAsset)) return false;
     if (activeFilter === 'all') return true;
-    if (activeFilter === 'certificate') {
-      return item.category === 'certificate' || Boolean(item.certificateAsset);
-    }
     return item.category === activeFilter;
   });
 
+  const showCertificateReel =
+    activeFilter === 'all' || activeFilter === 'hackathon' || activeFilter === 'certificate';
+  const showOtherRecords =
+    activeFilter === 'all' || activeFilter === 'hardware' || activeFilter === 'activity';
+
   return (
-    <section id="beyond" className="py-20 md:py-24 relative bg-transparent border-t border-cyan-500/20">
+    <section id="beyond" className="py-20 md:py-24 relative bg-transparent border-t border-cyan-500/20 overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 relative z-10">
         <SectionHeader 
           number="04" 
@@ -88,114 +95,195 @@ export function BeyondBuilding() {
           })}
         </div>
 
-        {/* Archive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredData.map((item, index) => {
-              let spanClass = "col-span-1";
-              if (filteredData.length === 1) {
-                spanClass = "md:col-span-2 lg:col-span-3";
-              } else if (filteredData.length === 2) {
-                spanClass = "col-span-1 lg:col-span-1";
-              } else {
-                const isLarge = item.featured || (index % 5 === 0 && activeFilter === 'all');
-                spanClass = isLarge ? "md:col-span-2 lg:col-span-2" : "col-span-1";
-              }
-              
-              return (
-                <motion.div
-                  layout={!prefersReducedMotion}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
-                  key={item.id}
-                  className={cn("w-full h-full flex", spanClass)}
-                >
-                  <TiltCard
-                    onClick={() => setSelectedItem(item)}
-                    maxTilt={6}
-                    glareOpacity={0.14}
-                    className="group relative flex flex-col p-6 border border-cyan-500/20 bg-navy-900/75 hover:border-cyan-400/60 transition-colors duration-300 cursor-pointer overflow-hidden rounded-sm backdrop-blur-md w-full"
-                  >
-                    <div className="flex justify-between items-start mb-10 relative z-10">
-                      <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 uppercase">
-                        {String(index + 1).padStart(2, '0')} / {activeFilter === 'certificate' ? 'CERTIFICATE' : item.category}
-                      </span>
-                      {item.year && (
-                        <span className="text-[9px] font-mono tracking-widest text-cyan-300 border border-cyan-400/40 px-2 py-0.5 rounded-sm bg-cyan-500/10">
-                          {item.year}
-                        </span>
-                      )}
-                    </div>
-                    
-                    <div className="relative z-10 mb-6">
-                      <h3 className="text-lg lg:text-xl font-medium text-white mb-2 group-hover:text-cyan-300 transition-colors group-hover:translate-x-1 duration-300">
-                        {item.title}
-                      </h3>
-                      <p className="text-[10px] font-mono text-gray-300 uppercase tracking-widest border-l-2 border-cyan-400/60 pl-2">
-                        {item.type}
-                      </p>
-                      {item.subtitle && (
-                        <p className="text-xs font-mono text-cyan-300/80 mt-2">{item.subtitle}</p>
-                      )}
-                      {item.description && (
-                        <p className="text-sm text-gray-400 font-light mt-4 line-clamp-2">
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
+        {/* ============================================================ */}
+        {/* CONTINUOUS HORIZONTAL MOVING CERTIFICATE REEL                */}
+        {/* ============================================================ */}
+        <AnimatePresence mode="wait">
+          {showCertificateReel && (
+            <motion.div
+              key="certificate-reel"
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+              transition={{ duration: 0.4 }}
+              className="mb-10"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                <div className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-cyan-300 uppercase">
+                  <Award size={13} className="text-cyan-400" />
+                  <span>VERIFIED HACKATHON CERTIFICATES</span>
+                </div>
+                <span className="text-[10px] font-mono tracking-wider text-gray-400">
+                  HOVER TO PAUSE • CLICK TO INSPECT
+                </span>
+              </div>
 
-                    {/* Asset Slot / Thumbnail Preview */}
-                    <div className="w-full h-36 md:h-44 border border-cyan-500/20 bg-navy-950/90 flex items-center justify-center relative overflow-hidden group-hover:border-cyan-400/50 transition-colors mt-auto rounded-[2px]">
-                      {item.image ? (
-                        <>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img 
-                            src={item.image} 
-                            alt={item.title} 
-                            className="w-full h-full object-cover object-center opacity-70 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" 
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent pointer-events-none" />
-                          
-                          <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[9px] font-mono tracking-widest pointer-events-none">
-                            <span className="text-cyan-300 font-semibold flex items-center gap-1.5 bg-navy-950/90 px-2 py-0.5 rounded border border-cyan-500/30 backdrop-blur-sm">
-                              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                              VERIFIED CREDENTIAL
-                            </span>
-                            <span className="text-gray-300 group-hover:text-cyan-300 transition-colors bg-navy-950/90 px-2 py-0.5 rounded border border-cyan-500/20 backdrop-blur-sm">
-                              VIEW CERTIFICATE →
-                            </span>
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          {/* Subtle motif based on category */}
-                          {item.category === 'hardware' && (
+              {/* Infinite Marquee Track with Smooth Edge Fade */}
+              <div
+                className={cn(
+                  "marquee-wrapper relative -mx-2 px-2 py-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]",
+                  prefersReducedMotion && "overflow-x-auto [mask-image:none]"
+                )}
+              >
+                <div className={cn(prefersReducedMotion ? "flex gap-6" : "animate-marquee")}>
+                  {(prefersReducedMotion ? certificateItems : [...certificateItems, ...certificateItems]).map((item, idx) => (
+                    <div
+                      key={`${item.id}-${idx}`}
+                      className="w-[300px] sm:w-[360px] md:w-[400px] shrink-0 mr-6"
+                    >
+                      <TiltCard
+                        onClick={() => setSelectedItem(item)}
+                        maxTilt={5}
+                        glareOpacity={0.14}
+                        hoverScale={1.015}
+                        className="group relative flex flex-col border border-white/12 bg-[#060d20]/80 hover:border-cyan-400/60 transition-colors duration-300 cursor-pointer overflow-hidden rounded-xl backdrop-blur-2xl h-full"
+                      >
+                        {/* Certificate Image Viewport */}
+                        <div className="relative w-full h-48 sm:h-56 bg-[#02050f] border-b border-white/10 overflow-hidden">
+                          {item.image && (
                             <>
-                              <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.03)_1px,transparent_1px)] bg-[size:16px_16px]" />
-                              <div className="absolute w-full h-px bg-cyan-400/20 top-1/2 -translate-y-1/2 group-hover:bg-cyan-400/40 transition-colors" />
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={item.image}
+                                alt={item.title}
+                                className="w-full h-full object-cover object-top opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#060d20] via-transparent to-transparent opacity-70 pointer-events-none" />
                             </>
                           )}
-                          {item.category === 'hackathon' && (
-                            <div className="absolute inset-0 opacity-15 bg-[radial-gradient(ellipse_at_center,_rgba(139,92,246,0.3)_0%,_transparent_70%)] group-hover:opacity-35 transition-opacity" />
-                          )}
 
-                          <div className="flex flex-col items-center gap-2 relative z-10">
-                            <span className="text-[10px] font-mono tracking-widest text-cyan-400/70 group-hover:text-cyan-300 transition-colors text-center px-4">
-                              DOCUMENTATION ASSET PENDING
+                          {/* Top Year + Verified Overlay */}
+                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                            <span className="text-[9px] font-mono tracking-widest text-emerald-300 flex items-center gap-1.5 bg-[#030714]/85 px-2.5 py-1 rounded-full border border-emerald-400/35 backdrop-blur-md">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              VERIFIED
+                            </span>
+                            {item.year && (
+                              <span className="text-[9px] font-mono tracking-widest text-cyan-200 bg-[#030714]/85 border border-cyan-400/35 px-2.5 py-1 rounded-full backdrop-blur-md">
+                                {item.year}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Inspect Hover Cue */}
+                          <div className="absolute bottom-3 right-3 pointer-events-none">
+                            <span className="inline-flex items-center gap-1.5 text-[9px] font-mono tracking-widest text-cyan-200 bg-[#030714]/90 px-2.5 py-1 rounded-md border border-cyan-400/30 backdrop-blur-md group-hover:border-cyan-300 transition-colors">
+                              <span>INSPECT</span>
+                              <ExternalLink size={10} />
                             </span>
                           </div>
-                        </>
-                      )}
+                        </div>
+
+                        {/* Metadata Strip */}
+                        <div className="p-5 flex flex-col justify-between flex-1">
+                          <div>
+                            <div className="text-[9px] font-mono tracking-widest text-cyan-400/80 uppercase mb-1">
+                              {item.type}
+                            </div>
+                            <h3 className="text-base sm:text-lg font-medium text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
+                              {item.title}
+                            </h3>
+                            {item.subtitle && (
+                              <p className="text-[11px] font-mono text-gray-400 mt-1 line-clamp-1">
+                                {item.subtitle}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] font-mono">
+                            <span className="text-cyan-300/90 truncate">
+                              {item.achievement || item.location}
+                            </span>
+                            <span className="text-gray-500 shrink-0">{item.date}</span>
+                          </div>
+                        </div>
+                      </TiltCard>
                     </div>
-                  </TiltCard>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ============================================================ */}
+        {/* COMPACT HORIZONTAL ROW FOR HARDWARE & ENGINEERING ACTIVITIES */}
+        {/* ============================================================ */}
+        {showOtherRecords && nonCertificateItems.length > 0 && (
+          <div className="mt-4">
+            <div className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-gray-400 uppercase mb-4 px-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/70" />
+              <span>PROTOTYPE LOGS & CLUB LEADERSHIP</span>
+            </div>
+
+            <div className={cn(
+              "grid gap-6",
+              nonCertificateItems.length === 1
+                ? "grid-cols-1"
+                : nonCertificateItems.length === 2
+                  ? "grid-cols-1 md:grid-cols-2"
+                  : "grid-cols-1 md:grid-cols-3"
+            )}>
+              <AnimatePresence mode="popLayout">
+                {nonCertificateItems.map((item, index) => (
+                  <motion.div
+                    layout={!prefersReducedMotion}
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.35, delay: index * 0.05 }}
+                    key={item.id}
+                    className="w-full h-full flex"
+                  >
+                    <TiltCard
+                      onClick={() => setSelectedItem(item)}
+                      maxTilt={5}
+                      glareOpacity={0.12}
+                      className="group relative flex flex-col justify-between p-6 border border-white/10 bg-[#060d20]/75 hover:border-cyan-400/55 transition-colors duration-300 cursor-pointer overflow-hidden rounded-xl backdrop-blur-2xl w-full"
+                    >
+                      <div>
+                        <div className="flex justify-between items-start mb-4">
+                          <span className="text-[10px] font-mono tracking-widest text-cyan-400/75 uppercase">
+                            {String(index + 1).padStart(2, '0')} / {item.category}
+                          </span>
+                          <span className="text-[9px] font-mono tracking-widest text-cyan-300 border border-cyan-400/30 px-2 py-0.5 rounded-sm bg-cyan-500/10">
+                            {item.type}
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-medium text-white mb-1.5 group-hover:text-cyan-300 transition-colors">
+                          {item.title}
+                        </h3>
+                        {item.subtitle && (
+                          <p className="text-xs font-mono text-cyan-300/80 mb-2">{item.subtitle}</p>
+                        )}
+                        {item.description && (
+                          <p className="text-xs sm:text-sm text-gray-300 font-light line-clamp-3 leading-relaxed">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+
+                      {item.tags && item.tags.length > 0 && (
+                        <div className="mt-5 pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+                          {item.tags.slice(0, 4).map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 text-gray-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </TiltCard>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+          </div>
+        )}
 
         {/* Transition to Currently Building */}
         <div className="mt-16 flex justify-center">

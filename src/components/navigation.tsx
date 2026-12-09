@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Menu, X, FileText } from "lucide-react";
+import { Menu, X, FileText, Command } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { openResumeModal } from "./resume-modal";
+import { openCommandPalette } from "./command-palette";
 
 const navLinks = [
   { name: "SYSTEMS", href: "#systems", key: "1" },
@@ -121,9 +122,9 @@ export function Navigation() {
           </div>
         </div>
 
-        {/* Desktop Nav - Refined Frosted Glass Capsule */}
-        <div className="hidden md:flex items-center gap-3">
-          <nav className="flex items-center gap-1 p-1 bg-navy-900/80 border border-cyan-500/25 rounded-full backdrop-blur-xl shadow-[0_4px_24px_rgba(6,14,34,0.5)]">
+        {/* Desktop Nav - Smoked Obsidian Glass Capsule */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <nav className="flex items-center gap-1 p-1 bg-[#050c1f]/80 border border-white/12 rounded-full backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -141,7 +142,7 @@ export function Navigation() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-cyan-500/18 border border-cyan-400/45 shadow-[0_0_14px_rgba(34,211,238,0.22)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-cyan-500/20 border border-cyan-400/45 shadow-[0_0_14px_rgba(34,211,238,0.22)]"
                     />
                   )}
                   {isActive && (
@@ -153,10 +154,20 @@ export function Navigation() {
             })}
           </nav>
 
+          {/* Command Palette Trigger */}
+          <button
+            onClick={openCommandPalette}
+            className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/12 hover:border-cyan-400/40 text-gray-300 hover:text-white font-mono text-[11px] transition-all cursor-pointer backdrop-blur-xl"
+            title="Quick Navigation & Search (Ctrl+K)"
+          >
+            <Command size={12} className="text-cyan-400" />
+            <span>K</span>
+          </button>
+
           {/* Executive Resume Pill */}
           <button
             onClick={openResumeModal}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 hover:bg-cyan-400 hover:text-navy-950 border border-cyan-400/40 text-cyan-300 font-mono text-xs tracking-wider transition-all duration-200 shadow-[0_0_15px_rgba(34,211,238,0.15)] cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/12 hover:bg-cyan-400 hover:text-[#030714] border border-cyan-400/40 text-cyan-200 font-mono text-xs tracking-wider transition-all duration-200 shadow-[0_0_18px_rgba(34,211,238,0.16)] cursor-pointer backdrop-blur-xl"
             title="View Executive Resume"
           >
             <FileText size={13} />

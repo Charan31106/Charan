@@ -65,7 +65,7 @@ export function Contact() {
         />
 
         {/* Accountability & Verification Strip */}
-        <div className="mb-8 p-4 bg-navy-950/80 border border-cyan-500/20 rounded-md backdrop-blur-md flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+        <div className="mb-8 p-4 bg-[#060d20]/75 border border-white/10 rounded-xl backdrop-blur-2xl flex flex-wrap items-center justify-between gap-4 text-xs font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -107,7 +107,7 @@ export function Contact() {
               maxTilt={3}
               glareOpacity={0.09}
               hoverScale={1.005}
-              className="w-full bg-navy-950/90 border border-cyan-500/25 hover:border-cyan-400/50 p-7 md:p-8 rounded-md backdrop-blur-md flex flex-col justify-between transition-colors duration-300"
+              className="w-full bg-[#060d20]/80 border border-white/10 hover:border-cyan-400/50 p-7 md:p-8 rounded-xl backdrop-blur-2xl flex flex-col justify-between transition-colors duration-300"
             >
             <div>
               <div className="flex items-center justify-between border-b border-cyan-500/15 pb-4 mb-6">
@@ -216,7 +216,7 @@ export function Contact() {
               <TiltCard
                 maxTilt={5}
                 glareOpacity={0.14}
-                className="group p-6 bg-navy-950/90 border border-cyan-500/20 hover:border-cyan-400/50 rounded-md backdrop-blur-md transition-colors duration-300 flex flex-col justify-between h-full"
+                className="group p-6 bg-[#060d20]/80 border border-white/10 hover:border-cyan-400/50 rounded-xl backdrop-blur-2xl transition-colors duration-300 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">
@@ -258,7 +258,7 @@ export function Contact() {
               <TiltCard
                 maxTilt={5}
                 glareOpacity={0.14}
-                className="group p-6 bg-navy-950/90 border border-cyan-500/20 hover:border-cyan-400/50 rounded-md backdrop-blur-md transition-colors duration-300 flex flex-col justify-between h-full"
+                className="group p-6 bg-[#060d20]/80 border border-white/10 hover:border-cyan-400/50 rounded-xl backdrop-blur-2xl transition-colors duration-300 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">
